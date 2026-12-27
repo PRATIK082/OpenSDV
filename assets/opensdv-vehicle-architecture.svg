@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">OpenSDV vehicle architecture overview</title>
+<desc id="desc">A conceptual vehicle architecture map connecting vehicle domains, compute and ECU topology, embedded software, networks, requirements and verification.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071426"/><stop offset="1" stop-color="#102d46"/></linearGradient>
+ <linearGradient id="car" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1aa6bd"/><stop offset="1" stop-color="#5676e8"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <style>
+ .h{font:700 54px Arial,sans-serif;fill:#f4f8ff;letter-spacing:2px}.sub{font:400 23px Arial,sans-serif;fill:#b8cee0}.label{font:700 20px Arial,sans-serif;fill:#eaf5ff}.small{font:400 16px Arial,sans-serif;fill:#a9c2d8}.node{fill:#102b42;stroke:#2c7e9b;stroke-width:2}.line{stroke:#36bad0;stroke-width:2;opacity:.65;fill:none}
+ </style>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<circle cx="1300" cy="170" r="240" fill="#1b5b80" opacity=".13"/><circle cx="220" cy="750" r="270" fill="#1b5b80" opacity=".12"/>
+<text x="90" y="112" class="h">OpenSDV</text>
+<text x="94" y="157" class="sub">OPEN SOFTWARE-DEFINED VEHICLE</text>
+<text x="94" y="205" class="small">Understand the vehicle. Connect the architecture. Engineer the software.</text>
+<!-- domain layer -->
+<text x="90" y="282" class="label">VEHICLE FUNCTIONAL DOMAINS</text>
+<g>
+ <rect class="node" x="90" y="310" width="215" height="74" rx="14"/><text class="label" x="197" y="354" text-anchor="middle">BODY &amp; COMFORT</text>
+ <rect class="node" x="325" y="310" width="215" height="74" rx="14"/><text class="label" x="432" y="354" text-anchor="middle">CHASSIS</text>
+ <rect class="node" x="560" y="310" width="215" height="74" rx="14"/><text class="label" x="667" y="354" text-anchor="middle">POWERTRAIN / EV</text>
+ <rect class="node" x="795" y="310" width="215" height="74" rx="14"/><text class="label" x="902" y="354" text-anchor="middle">ADAS / ADS</text>
+ <rect class="node" x="1030" y="310" width="215" height="74" rx="14"/><text class="label" x="1137" y="354" text-anchor="middle">COCKPIT / IVI</text>
+ <rect class="node" x="1265" y="310" width="245" height="74" rx="14"/><text class="label" x="1387" y="354" text-anchor="middle">CONNECTIVITY</text>
+</g>
+<path class="line" d="M197 384V424H1387V384 M432 384V424 M667 384V424 M902 384V424 M1137 384V424"/>
+<!-- vehicle silhouette -->
+<g filter="url(#glow)">
+ <path d="M280 555 L340 500 Q390 462 510 450 L1075 450 Q1160 455 1220 510 L1320 545 L1360 600 L1330 645 L250 645 L220 610Z" fill="url(#car)" opacity=".23" stroke="#59d9ec" stroke-width="5"/>
+ <path d="M450 490 Q505 465 570 465 H1050 Q1110 470 1160 520 H395Z" fill="#173b55" stroke="#58c8df" stroke-width="3"/>
+ <path d="M690 468V520 M925 468V520" stroke="#58c8df" stroke-width="3"/>
+ <circle cx="440" cy="640" r="65" fill="#071426" stroke="#67cde1" stroke-width="8"/><circle cx="440" cy="640" r="25" fill="#397f9a"/>
+ <circle cx="1160" cy="640" r="65" fill="#071426" stroke="#67cde1" stroke-width="8"/><circle cx="1160" cy="640" r="25" fill="#397f9a"/>
+ <path d="M275 580H350 M1285 580H1340" stroke="#b7f4ff" stroke-width="9" stroke-linecap="round"/>
+</g>
+<text x="800" y="585" class="label" text-anchor="middle">CONNECTED VEHICLE SYSTEMS</text>
+<text x="800" y="615" class="small" text-anchor="middle">Features • Requirements • Functions • Sensors • Actuators</text>
+<!-- lower stack -->
+<path class="line" d="M800 700V735"/>
+<g>
+ <rect class="node" x="90" y="735" width="330" height="92" rx="14"/><text class="label" x="255" y="773" text-anchor="middle">E/E &amp; ECU TOPOLOGY</text><text class="small" x="255" y="802" text-anchor="middle">Distributed • Domain • Zonal • HPC</text>
+ <rect class="node" x="450" y="735" width="330" height="92" rx="14"/><text class="label" x="615" y="773" text-anchor="middle">EMBEDDED SOFTWARE</text><text class="small" x="615" y="802" text-anchor="middle">SWCs • AUTOSAR • OS • Middleware</text>
+ <rect class="node" x="810" y="735" width="330" height="92" rx="14"/><text class="label" x="975" y="773" text-anchor="middle">NETWORKS &amp; INTERFACES</text><text class="small" x="975" y="802" text-anchor="middle">CAN • LIN • Ethernet • Services</text>
+ <rect class="node" x="1170" y="735" width="340" height="92" rx="14"/><text class="label" x="1340" y="773" text-anchor="middle">ENGINEERING LIFECYCLE</text><text class="small" x="1340" y="802" text-anchor="middle">Requirements • Tests • Safety • Updates</text>
+</g>
+</svg>
