@@ -1,0 +1,27 @@
+# Example catalogue record — copy and complete for each reviewed component.
+id: os.zephyr
+name: Zephyr Project
+category: rtos
+upstream_url: https://www.zephyrproject.org/
+upstream_repository: https://github.com/zephyrproject-rtos/zephyr
+license_status: open-source
+license_expression: Apache-2.0
+implementation_type: implementation
+maturity: M3
+platforms:
+  - ARM Cortex-M
+  - RISC-V
+vehicle_placement:
+  - sensor
+  - actuator
+  - mcu-ecu
+capabilities:
+  - real-time scheduling
+  - device drivers
+  - networking
+limitations:
+  - target-specific automotive assurance must be evaluated
+  - vendor HAL/MCAL packages may have separate licenses
+evidence:
+  - https://docs.zephyrproject.org/
+last_reviewed: 2026-12-28

@@ -111,13 +111,13 @@ OpenSDV/
 ├── bsw/                    # Planned BSW, HAL, MCAL and ECU frameworks
 ├── middleware/             # Planned IPC, RPC, pub/sub and vehicle APIs
 ├── hardware/               # Planned MCU, MPU, SoC and board profiles
-├── domains/                 # Vehicle domain knowledge (expand incrementally)
+├── domains/                 # Planned vehicle domain and feature catalogues
 ├── ecus/                    # Planned ECU archetypes and deployment profiles
 ├── networks/                # Planned network/protocol profiles
 ├── toolchains/              # Planned compiler, build, CI and analysis records
 ├── verification/            # Planned simulation, testing, SIL/HIL evidence
 ├── security/                # Planned threat, hardening, update and SBOM content
-├── research/                # Existing engineering research; preserve and expand
+├── research/                # Planned source-backed engineering research
 └── templates/               # Planned machine-readable catalogue templates
 ```
 
