@@ -1,242 +1,146 @@
 # OpenSDV — Open Software-Defined Vehicle
 
-### Understand the vehicle. Connect the architecture. Engineer the software.
+### The open ecosystem map for vehicle software, from microcontroller to central compute.
 
-<p align="center">
-  <img src="assets/opensdv-vehicle-architecture.svg" alt="OpenSDV vehicle architecture overview" width="100%">
-</p>
+<p align="center"><img src="assets/opensdv-open-ecosystem.svg" alt="OpenSDV open automotive software ecosystem" width="100%"></p>
 
-**OpenSDV** is an open, evidence-led automotive systems engineering knowledge base for exploring how a complete software-defined vehicle is conceived, decomposed, connected, implemented and verified.
+**OpenSDV** is a vendor-neutral, evidence-led engineering reference for understanding, comparing and composing open-source and commercial software foundations of a Software-Defined Vehicle (SDV).
 
-It connects the engineering chain from **vehicle concepts and architecture** through **functional domains, systems, features, requirements, logical functions, ECUs, embedded software, networks, diagnostics, scenarios and verification**. It is intended for engineers, researchers, students and contributors working across automotive embedded systems and software-defined vehicle technologies.
+It covers the complete stack—not only AUTOSAR—including embedded Basic Software (BSW), Classic and Adaptive AUTOSAR ecosystems, open-source ECU frameworks, Linux distributions, real-time operating systems, hypervisors, middleware, vehicle APIs, diagnostics, build systems, simulation, cybersecurity, OTA and verification.
 
-> **Project vision:** make the architecture of a vehicle understandable from the whole-vehicle level down to an individual requirement, ECU interface, software component and verification scenario.
+> **Mission:** map the best available software building blocks, explain where each fits, compare openness and maturity honestly, and show how heterogeneous stacks can work together.
 
-OpenSDV is a research and engineering reference. It is not an OEM-approved vehicle design, production ECU specification, certified platform or substitute for programme-specific engineering evidence.
+OpenSDV is a research and architecture knowledge base. It is not itself an automotive OS, AUTOSAR implementation, production-ready vehicle platform, safety case or certification claim.
 
----
+## Start here
 
-## What OpenSDV connects
-
-| Engineering view | Questions OpenSDV aims to answer |
+| Need | Guide |
 |---|---|
-| Vehicle concepts and variants | What vehicle type, capabilities, operating environments and variants are being engineered? |
-| Propulsion and energy | How do ICE, HEV, PHEV, BEV and FCEV architectures differ? |
-| E/E and compute architecture | How are distributed ECUs, domain controllers, zonal controllers, gateways and central HPC organised? |
-| Functional domains | What does each vehicle domain do, and where are its boundaries and dependencies? |
-| Systems and features | What functions does a system provide, in which modes and scenarios, and with what constraints? |
-| Requirements and behaviour | How do stakeholder needs become system/software requirements, state machines and acceptance criteria? |
-| ECU and hardware architecture | Which controller, compute node, sensor, actuator and power/network interfaces realise each function? |
-| Embedded software | How do application SWCs, services, middleware, RTE, BSW, MCAL, OS, hypervisors and drivers fit together? |
-| Networks and interfaces | How do CAN, LIN, Automotive Ethernet and service interfaces carry signals, events and data? |
-| Lifecycle and assurance | How are safety, cybersecurity, diagnostics, integration, testing, release and change impact handled? |
-| Engineering research | What problems occur in practice, why do they occur, how can they be countered, and what evidence supports a solution? |
+| Understand the ecosystem | [Platform landscape](docs/platform-landscape.md) |
+| Compare Linux, QNX and RTOS | [Operating systems and runtimes](docs/os-and-runtime.md) |
+| Compare Classic BSW, OpenBSW and ECU stacks | [BSW and ECU software](docs/bsw-and-ecu-stack.md) |
+| Compare middleware, protocols and vehicle APIs | [Middleware and communication](docs/middleware-and-communication.md) |
+| Build an integrated open stack | [Build and integration](docs/build-and-integration.md) |
+| Explore candidate combinations | [Reference stacks](docs/reference-stacks.md) |
+| Understand licenses and maturity | [Licensing and maturity](docs/licensing-and-maturity.md) |
+| Add structured records | [Catalogue schema](docs/catalog-schema.md) |
+| Navigate docs | [Documentation index](docs/README.md) |
 
-## Explore the vehicle domains
+## One vehicle, multiple software platforms
 
-OpenSDV treats domains as functional groupings—not necessarily as one-to-one ECU boundaries. A function may be distributed across multiple ECUs, and a controller may host functions from multiple domains depending on the vehicle programme.
+A modern vehicle is a heterogeneous distributed system:
+- Small MCUs run bare-metal firmware or RTOS tasks for local sensors, actuators and power electronics.
+- Real-time ECUs may use AUTOSAR Classic or vendor-specific embedded stacks.
+- Domain and central computers may run Linux, an Adaptive AUTOSAR implementation, a commercial RTOS or a hypervisor with mixed OS guests.
+- Cockpit systems commonly use Linux- or Android-based platforms.
+- Zonal controllers combine real-time I/O, gateways, network management and compute.
+- Cloud/fleet services support diagnostics, digital twins, data, software delivery and operations.
 
-| Domain | Example systems and feature areas |
-|---|---|
-| **Body, access and comfort** | Exterior/interior lighting, front and rear lamps, doors, locks, windows, mirrors, seats, massage, roof, tailgate, wipers, washers and body power |
-| **Chassis and vehicle dynamics** | Steering, EPS, steer-by-wire, braking, ABS, ESC, brake-by-wire, suspension, ride control and motion coordination |
-| **Powertrain and transmission** | Engine management, fuel/air/ignition, torque management, transmission control, automatic/manual/DCT/CVT gearboxes, clutch and shift-by-wire |
-| **Electrification and high voltage** | Battery management, cell monitoring, traction motor, inverter, HV distribution, contactors, onboard charging, DC/DC and regenerative braking |
-| **ADAS and automated driving** | Cameras, radar, lidar, ultrasonic sensing, perception, sensor fusion, localisation, planning, AEB, ACC, lane support, parking and driver monitoring |
-| **Cockpit and infotainment** | Instrument cluster, HUD, centre display, IVI, audio, navigation, voice interaction, HMI and connected applications |
-| **Thermal and climate** | HVAC, heat pumps, battery/motor/inverter cooling, coolant loops, pumps, valves, fans and preconditioning |
-| **Connectivity and telematics** | TCU, GNSS, cellular, Wi-Fi, Bluetooth, V2X, eCall, remote services and fleet connectivity |
-| **E/E architecture and vehicle compute** | BCM, gateways, domain controllers, zonal controllers, power distribution, HPC, network management and time synchronisation |
-| **Middleware and platform software** | AUTOSAR Classic/Adaptive, RTE, BSW, MCAL, OS, hypervisor, SOME/IP, service discovery, diagnostics and update management |
-| **Diagnostics, safety and cybersecurity** | UDS, DoIP, DTC/event management, safety mechanisms, secure boot, access control, threat analysis and secure updates |
-| **Passive safety and specialised vehicles** | Restraints, crash sensing, occupant protection, commercial-vehicle functions, PTO, hydraulics, trailer and implement systems |
+The right architecture is usually **multi-platform and multi-vendor**, connected through explicit interface, timing, security, deployment and lifecycle contracts.
 
-## Keep architecture dimensions separate
+<p align="center"><img src="assets/opensdv-compute-topologies.svg" alt="Distributed, domain, zonal and central compute topologies" width="100%"></p>
 
-A useful vehicle architecture model must not confuse propulsion with electrical/electronic topology or software platform. These are related but independent design dimensions.
+## Open-source and commercial ecosystem at a glance
 
-### Propulsion / energy architecture
-- Internal-combustion engine (ICE)
-- Hybrid electric vehicle (HEV)
-- Plug-in hybrid electric vehicle (PHEV)
-- Battery electric vehicle (BEV)
-- Fuel-cell electric vehicle (FCEV)
+| Layer | Open-source / community examples | Commercial or controlled alternatives | What to verify |
+|---|---|---|---|
+| SDV reference integration | AGL, AGL SoDeV, Eclipse Leda | OEM/Tier-1 bundles | Board support, release scope, lifecycle |
+| High-performance ECU core | Eclipse S-CORE, Open Vehicle API (project maturity varies) | Adaptive AUTOSAR vendor stacks | Safety evidence, interfaces, OS/SoC support |
+| AUTOSAR Adaptive | AUTOSAR CAPI community-source implementation | Commercial Adaptive implementations | Partner access, IPR, license and conformance |
+| AUTOSAR Classic / MCU BSW | Arctic Core research lineage; AS (evaluation/study terms); OpenBSW as non-AUTOSAR alternative | Commercial Classic BSW and MCAL | Release/module coverage, MCAL, license, production evidence |
+| Embedded OS / RTOS | Linux, Zephyr, FreeRTOS, Eclipse ThreadX, RTEMS | QNX, INTEGRITY, VxWorks | Timing, memory protection, certification scope |
+| Linux build/distribution | Yocto/OpenEmbedded, Buildroot, AGL, Leda | Commercial BSP/support packages | BSP, LTS, update model, security response |
+| Hypervisor | Xen, KVM, Jailhouse (fit varies) | QNX Hypervisor and commercial options | Isolation, DMA, interrupts, timing evidence |
+| Vehicle data abstraction | COVESA VSS, Eclipse KUKSA, Open Vehicle API | OEM signal/service layers | Semantics, access control, variant governance |
+| Middleware / IPC | uProtocol, Zenoh, iceoryx2, DDS implementations, D-Bus | Commercial middleware | Latency, QoS, discovery, security |
+| SOME/IP | vsomeip ecosystem; Eclipse LIBERSOM proposal | Vendor SOME/IP stacks | Protocol coverage, license, OS support |
+| Diagnostics | Open-source UDS/CAN tooling, Eclipse OpenSOVD | Commercial diagnostic stacks | Standard edition, transport, security |
+| Build / test / SBOM | CMake, Meson, Bazel, QEMU, Renode, SPDX, CycloneDX | Commercial ALM, HIL and compliance tools | Reproducibility, target fidelity, tool qualification |
 
-### E/E and compute topology
-- Distributed ECU architecture
-- Domain-controller architecture
-- Zonal architecture
-- Centralised / high-performance computing (HPC)
-- Hybrid and transitional topologies
+**Important:** open source does not imply AUTOSAR conformance, automotive qualification, safety certification, production readiness or support for a particular ECU.
 
-### Software platform patterns
-- AUTOSAR Classic for appropriate statically configured, real-time ECU platforms
-- AUTOSAR Adaptive for appropriate service-oriented high-performance environments
-- Automotive Linux / Android-based cockpit and connectivity platforms
-- RTOS, hypervisor and mixed-criticality compute patterns
-- Classic-to-Adaptive, ECU-to-HPC and edge-to-cloud integration patterns
+## Layered SDV software architecture
 
-No topology or platform is universally correct. Selection depends on requirements, timing, safety, cybersecurity, cost, packaging, supplier boundaries, compute resources and lifecycle constraints.
+<p align="center"><img src="assets/opensdv-layered-stack.svg" alt="Layered SDV software stack" width="100%"></p>
 
-## From a vehicle feature to verified software
+| Layer | Responsibilities | Typical technologies |
+|---|---|---|
+| Applications / features | Body, chassis, propulsion, EV, ADAS, cockpit, fleet | C/C++, Rust, Java, Kotlin, Python |
+| Vehicle abstraction / APIs | Signals, events, commands, vehicle model | COVESA VSS, KUKSA, Open Vehicle API, uProtocol |
+| Middleware / communication | IPC, RPC, pub/sub, discovery, transport | SOME/IP, DDS, Zenoh, iceoryx2, MQTT, gRPC |
+| Platform services | Execution, logging, diagnostics, persistency, update | Adaptive services, S-CORE components, Linux services |
+| ECU BSW / hardware abstraction | Communication, memory, I/O, drivers, watchdog, boot | AUTOSAR CP BSW/MCAL, OpenBSW, vendor SDKs |
+| OS / runtime | Scheduling, memory protection, isolation | Linux, RTOS, QNX, INTEGRITY, VxWorks, hypervisors |
+| Hardware | MCU, MPU, SoC, CPU/GPU/NPU, sensors, actuators | Embedded and automotive compute |
+| Engineering lifecycle | Requirements, configuration, build, test, release | Open and commercial toolchains |
 
-A feature should be traceable through the engineering lifecycle. The following is a conceptual workflow; individual projects may tailor the sequence and artefacts.
+## AUTOSAR is a key ecosystem—not the entire architecture
 
-```mermaid
-flowchart TD
-    A[Vehicle capability / customer need] --> B[Domain and system]
-    B --> C[Feature, modes and scenarios]
-    C --> D[Stakeholder and system requirements]
-    D --> E[Logical functions and state machines]
-    E --> F[Safety and cybersecurity analysis]
-    F --> G[ECU / compute allocation]
-    G --> H[Software components and services]
-    H --> I[Middleware, OS, BSW and drivers]
-    G --> J[Sensors, actuators and I/O]
-    H --> K[Signals, services and networks]
-    I --> L[Build and configuration baseline]
-    J --> M[Integration and HIL]
-    K --> M
-    L --> M
-    M --> N[Verification and vehicle validation]
-    N --> O[Release, diagnostics and field feedback]
-    O --> C
+### AUTOSAR Classic Platform (CP)
+Designed for deeply embedded, statically configured real-time MCU ECUs. Concepts include application SWCs, RTE, BSW services, ECU abstraction, MCAL and OS integration. OpenSDV will compare commercial Classic BSW/RTE/MCAL offerings, public research implementations, and non-AUTOSAR alternatives. **Eclipse OpenBSW is an embedded C++ BSW-style alternative, not an AUTOSAR BSW/RTE implementation.**
+
+### AUTOSAR Adaptive Platform (AP)
+Targets high-performance compute and service-oriented applications through ARA APIs and functional clusters. OpenSDV tracks the Adaptive specification, CAPI source implementation and access terms, commercial implementations, and non-AUTOSAR Linux/middleware architectures. Similar functionality does not make a stack AUTOSAR Adaptive-conformant.
+
+### Non-AUTOSAR does not mean non-automotive
+Linux + middleware + vehicle API + independent safety supervision can be a valid architecture when engineered for its intended use. RTOS + vendor HAL + application framework can suit small ECUs. Evaluate timing, safety, cybersecurity, lifecycle and requirements—not labels.
+
+## Open-source-first reference composition
+
+<p align="center"><img src="assets/opensdv-open-reference-stack.svg" alt="Open-source-first SDV reference stack" width="100%"></p>
+
+1. **MCU / edge ECU:** Zephyr, FreeRTOS, Eclipse ThreadX or vendor SDK; assess OpenBSW where its scope fits.
+2. **Linux compute:** Yocto/OpenEmbedded; evaluate AGL, Eclipse Leda and AGL SoDeV as integration starting points.
+3. **High-performance ECU:** evaluate Eclipse S-CORE, AUTOSAR Adaptive/CAPI and non-AUTOSAR Linux middleware as separate choices.
+4. **Vehicle abstraction:** COVESA VSS and Eclipse KUKSA for common vehicle data modelling/brokering.
+5. **Communication:** CAN/LIN/Ethernet at network level; SOME/IP, DDS, Zenoh, uProtocol or IPC at the appropriate software layer.
+6. **Virtualisation:** Xen/KVM and commercial alternatives, assessed against target hardware and isolation requirements.
+7. **Engineering:** reproducible builds, CI, automated tests, SBOM/license inventory, signed releases and controlled OTA.
+
+This is a candidate toolbox—not a validated bill of materials or certified combination.
+
+## Repository structure
+
+```text
+OpenSDV/
+├── README.md
+├── assets/                 # Source-controlled architecture illustrations
+├── docs/                   # Research guides and engineering methods
+├── architecture/           # Planned topology and deployment models
+├── platforms/              # Planned OS, RTOS and hypervisor profiles
+├── bsw/                    # Planned BSW, HAL, MCAL and ECU frameworks
+├── middleware/             # Planned IPC, RPC, pub/sub and vehicle APIs
+├── hardware/               # Planned MCU, MPU, SoC and board profiles
+├── domains/                 # Vehicle domain knowledge (expand incrementally)
+├── ecus/                    # Planned ECU archetypes and deployment profiles
+├── networks/                # Planned network/protocol profiles
+├── toolchains/              # Planned compiler, build, CI and analysis records
+├── verification/            # Planned simulation, testing, SIL/HIL evidence
+├── security/                # Planned threat, hardening, update and SBOM content
+├── research/                # Existing engineering research; preserve and expand
+└── templates/               # Planned machine-readable catalogue templates
 ```
 
-For each feature, the target engineering record should capture:
+Areas described as planned are not yet implemented datasets. They will be populated with reviewed, source-backed records.
 
-1. Purpose, scope, assumptions, operating modes and feature boundaries.
-2. Actors, triggers, preconditions, normal flows, alternate flows and fault scenarios.
-3. Stakeholder, system, hardware and software requirements with unique identifiers.
-4. Logical functions, state machines, sequence flows, timing and failure behaviour.
-5. Safety and cybersecurity considerations with links to programme-specific analyses.
-6. ECU/compute allocation rationale, ownership, resource and availability constraints.
-7. Software components, services, runnables/processes, BSW, MCAL, OS and platform dependencies.
-8. Sensors, actuators, signals, service interfaces, network paths and data validity rules.
-9. Diagnostics, degraded modes, sleep/wake, reset, programming and OTA/update behaviour.
-10. Verification methods, test cases, coverage, evidence, variants and change impact.
+## Research quality rules
 
-## Example: Body electronics is a system of interacting features
-
-| Feature family | Example behaviours | Possible control elements |
-|---|---|---|
-| Front / rear lighting | Low/high beam, DRL, position, turn, hazard, stop, reverse, fog, adaptive and welcome lighting | BCM, lighting ECU, zonal I/O, smart lamp driver, cluster |
-| Doors and access | Central locking, passive entry, handles, child lock, soft-close and latch monitoring | BCM, access controller, door ECU, latch actuator, gateway |
-| Windows and roof | One-touch movement, anti-pinch, sunroof, panoramic roof, shade and rain-close | Door ECU, roof ECU, motor driver, position/obstruction sensing |
-| Mirrors | Power adjust, fold, heating, reverse dip, memory and indicator | Door ECU, mirror electronics, BCM, ADAS warning interface |
-| Seats and comfort | Position, memory, lumbar, heating, ventilation, massage and easy-entry | Seat ECU, motors, thermal controls, HMI/profile service |
-| Wiper and wash | Front/rear wipe, intermittent/automatic modes, washer and headlamp wash | BCM, wiper controller, rain sensor, motor/washer driver |
-| Powered closures | Tailgate/liftgate, sliding door, soft-close and powered access | Closure ECU, local sensors, motor/spindle and latch |
-
-These are illustrative allocation patterns, not universal ECU designs. Actual ownership and partitioning depend on the vehicle E/E architecture, electrical loads, functional-safety concept, supplier boundaries, variants and OEM design decisions.
-
-## ECU and software architecture
-
-OpenSDV aims to document ECU archetypes and the software they host, including:
-
-- **Body and access:** BCM, door modules, seat modules, lighting controllers and smart actuator nodes.
-- **Chassis:** steering, braking, suspension and vehicle-motion controllers.
-- **Powertrain:** engine, transmission, torque coordination and driveline controllers.
-- **EV:** BMS, battery disconnect/HV control, inverter, motor and charging controllers.
-- **ADAS:** sensor ECUs, domain compute, ADAS controller and automated-driving HPC.
-- **Cockpit:** instrument cluster, head unit, infotainment and cockpit domain compute.
-- **Vehicle integration:** central gateway, zonal controllers, domain controllers and central compute.
-
-A controller profile should distinguish hardware responsibilities from software responsibilities and document its interfaces, resources, safety/security assumptions, diagnostics, boot/update path and verification strategy.
-
-Software architecture coverage is intended to include application SWCs and services, interfaces and contracts, RTE/IPC, BSW, MCAL, OS scheduling, middleware, hypervisors, diagnostics, network management, bootloaders and OTA/update mechanisms. AUTOSAR is an important reference—not the boundary of the project.
-
-## Architecture views and diagrams
-
-The project will progressively add source-controlled, reviewable diagrams for:
-
-- Whole-vehicle functional and physical architecture.
-- ICE, hybrid and electric propulsion variants.
-- Distributed vs domain vs zonal vs centralised/HPC E/E topologies.
-- Domain-to-system-to-feature decomposition.
-- Feature-to-requirement-to-function traceability.
-- ECU allocation, software deployment and network/interface topology.
-- Sequence, state, activity and fault/degraded-mode behaviour.
-- Diagnostics, boot/update, cybersecurity and verification flows.
-
-Diagrams must identify whether they are conceptual, representative or programme-verified. Machine-readable models and generated diagrams are preferred where they improve consistency and change-impact analysis.
-
-## Repository roadmap
-
-The repository is being established as a structured engineering knowledge base. The following is the intended organisation; planned areas are not represented as completed implementations until the corresponding content is committed.
-
-| Area | Intended contents |
-|---|---|
-| `architecture/` | Vehicle, propulsion, E/E, distributed, domain, zonal and central-compute architecture |
-| `domains/` | Domain profiles, systems, feature catalogues, dependencies and scenarios |
-| `ecus/` | ECU profiles, hardware boundaries, allocation rationale, interfaces and software deployment |
-| `software/` | AUTOSAR, middleware, OS, BSW, MCAL, services, diagnostics and update architecture |
-| `requirements/` | Requirement patterns, traceability, variants, acceptance criteria and change impact |
-| `networks/` | CAN, LIN, Ethernet, service interfaces, routing, timing and network management |
-| `verification/` | MIL/SIL/HIL, integration, fault injection, vehicle validation and evidence |
-| `research/` | Problem patterns, root causes, countermeasures, lessons learned and source-backed research |
-| `docs/` | Engineering methods, contribution guidance, diagrams and project documentation |
-
-### Planned engineering capabilities
-
-- Searchable domain, system, feature and ECU catalogue.
-- Reusable templates for requirements, ECU profiles, software components and test scenarios.
-- Cross-domain dependency and change-impact maps.
-- Machine-readable architecture model with stable IDs and traceability links.
-- Generated architecture diagrams and interactive vehicle/ECU exploration.
-- Validation checks for missing links, duplicate identifiers and inconsistent interfaces.
-
-These are roadmap objectives, not claims of existing executable tooling.
-
-## Engineering research and problem solving
-
-OpenSDV is also intended to preserve practical engineering knowledge: recurring integration issues, configuration conflicts, timing and resource problems, interface mismatches, diagnostic failures, boot/update issues, network faults and cross-domain dependencies.
-
-A reusable problem record should include:
-
-- Context, affected architecture layers and observable symptoms.
-- Preconditions, reproduction steps and evidence.
-- Root-cause analysis, contributing factors and alternatives considered.
-- Corrective and preventive actions, trade-offs and residual risks.
-- Verification strategy, regression coverage and lessons learned.
-- Applicable vehicle variants, software baselines and references.
-
-Do not publish confidential OEM/Tier-1 information, proprietary implementation details, restricted calibration data or personal data.
-
-## Evidence and engineering integrity
-
-- Distinguish verified facts, standards-derived statements, representative patterns, assumptions and open questions.
-- Cite sources and record standard edition, publication date and jurisdiction where relevant.
-- Never infer ASIL, safety goals, cybersecurity levels or regulatory compliance from a domain label.
-- Label ECU allocations and diagrams as examples unless verified for a named programme and authorised for publication.
-- Treat generated content as a draft requiring engineering review.
-- Do not claim production readiness, certification or OEM endorsement without evidence.
-
-## Standards and reference ecosystems
-
-OpenSDV may reference publicly available material and standards ecosystems such as AUTOSAR, ISO 26262, ISO/SAE 21434, ISO 24089, SAE, ASAM, IEEE and applicable UNECE regulations. Always verify the relevant edition, licensing conditions and jurisdiction before relying on a requirement. Standards are referenced, not reproduced wholesale.
-
-## Contributing
-
-Contributions should be focused, traceable and reviewable.
-
-1. Search for an existing domain, feature, ECU or problem record before creating a duplicate.
-2. State the scope, assumptions, sources and intended engineering audience.
-3. Use stable identifiers and link upstream/downstream artefacts where possible.
-4. Separate conceptual examples from verified programme-specific information.
-5. Include diagrams and scenarios where they materially improve understanding.
-6. Explain the change impact and how technical accuracy was checked.
-7. Submit changes through a focused branch and pull request unless repository maintainers specify otherwise.
+1. Link official upstream source, documentation and exact repository.
+2. Record license at component and dependency level; never infer it.
+3. Separate standard/specification, implementation, SDK, reference integration and commercial product.
+4. Record project status, release, maintenance, supported architectures and OSes.
+5. Distinguish automotive use, automotive intent and demonstrated automotive qualification.
+6. Make safety/security claims only with scope-specific evidence.
+7. State limitations, proprietary dependencies and integration work.
+8. Revalidate releases, links and license details periodically.
+9. Do not publish confidential OEM/Tier-1 material or restricted standards text.
+10. Prefer reproducible evidence and reviewable source diagrams.
 
 ## Project status
+**Status: architecture knowledge base and ecosystem research foundation.** The README and documentation describe the landscape and planned catalogue. They do not claim that OpenSDV already integrates, builds, validates or certifies the listed technologies.
 
-**Status: foundational repository setup.** This README defines the intended scope and information architecture. Detailed domain catalogues, ECU profiles, software deployment models, source-backed diagrams and automated architecture tooling will be added and validated incrementally. A roadmap item must not be described as implemented until its artefacts and validation are present in the repository.
-
-## License and use
-
-No open-source license is declared by this README. Unless a license file is added, the repository contents remain subject to applicable copyright law and no general permission to reuse or redistribute them should be assumed. Third-party standards and referenced materials retain their own licensing terms.
-
----
+## License
+The repository does not currently declare a single license for all content. Do not assume that third-party projects, standards, trademarks, diagrams or referenced material share one license. Each source retains its own terms. A repository-wide license decision should be made explicitly before accepting external contributions or promising reuse.
 
 **OpenSDV — Open Software-Defined Vehicle**  
-*Understand the vehicle. Connect the architecture. Engineer the software.*
+*Understand every stack. Compare every layer. Compose the open vehicle software ecosystem.*
